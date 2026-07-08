@@ -1,0 +1,54 @@
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Re]leasePublic/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+Log/
+Logs/
+
+# Visual Studio Integrity & Cache directories
+.vs/
+*Properties/launchSettings.json
+# Note: Keep launchSettings.json in source control if team sharing is needed
+
+# Visual Studio Rider / Resharper
+.idea/
+*.sln.iml
+
+# Visual Studio Code
+.vscode/
+# Note: Only track .vscode/settings.json or launch.json if explicitly required
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Roslyn Analyzers and Tools
+*.csx
+*.wbproj
+
+# TypeScript / JavaScript (For Blazor / Web API projects)
+node_modules/
+jspm_packages/
+typings/
+
+# Environment Variables & Secrets (CRITICAL SECURITY)
+.env
+.env.*
+appsettings.Development.json
+# Note: Keep appsettings.Development.json if safe, but protect production secrets!
+secrets.json
+
+# OS generated files
+.DS_Store
+Thumbs.db
