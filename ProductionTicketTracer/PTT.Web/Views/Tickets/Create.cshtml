@@ -1,0 +1,49 @@
+﻿@model PTT.Models.ViewModels.TicketCreateViewModel
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white border-0 pt-4 px-4">
+                <h4 class="fw-bold m-0 text-danger">Production Issue Request Form</h4>
+                <p class="text-muted small m-0">Please provide a clear description of the app error so the IT team can respond promptly.</p>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label asp-for="ApplicationName" class="form-label fw-semibold">Related Modules / Applications</label>
+                        <select asp-for="ApplicationName" class="form-select text-dark">
+                            <option value="">-- Select the App That's Causing the Error --</option>
+                            @if (ViewBag.ApplicationList != null)
+                            {
+                                foreach (var appName in ViewBag.ApplicationList)
+                                {
+                                    <option value="@appName">@appName</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="ApplicationName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label fw-semibold">Error Title / Application Module</label>
+                        <input asp-for="Title" class="form-control text-dark" placeholder="Example: Error 500 when submitting the PO payment form" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Description" class="form-label fw-semibold">Description & Brief Chronology</label>
+                        <textarea asp-for="Description" class="form-control text-dark" rows="5" placeholder="Please describe the full error message or the steps leading up to the error..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a asp-action="Index" class="btn btn-light px-4">Back</a>
+                        <button type="submit" class="btn btn-danger px-4 fw-bold">Submit Ticket</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

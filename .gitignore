@@ -51,4 +51,8 @@ secrets.json
 
 # OS generated files
 .DS_Store
+<<<<<<< HEAD
 Thumbs.db
+=======
+Thumbs.db
+>>>>>>> 8a0379b (initial commit)
